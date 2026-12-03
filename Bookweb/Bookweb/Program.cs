@@ -1,7 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Bookweb.Models;
+    
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<BookContext>(options =>
+options.UseSqlServer(builder.Configuration.GetConnectionString("BookDb")));
 
 var app = builder.Build();
 

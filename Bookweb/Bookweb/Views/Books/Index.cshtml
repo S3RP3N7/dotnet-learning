@@ -1,0 +1,24 @@
+﻿@model List<Bookweb.Models.Book>
+
+    <h1>Books</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>IsRead</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Book in Model)
+            {
+            <tr>
+                <td>@Book.Id</td>
+                <td>@Book.Title</td>
+                <td>@Book.Author</td>
+                <td>@Book.IsRead</td>
+            </tr>
+        }
+        </tbody>
+    </table>

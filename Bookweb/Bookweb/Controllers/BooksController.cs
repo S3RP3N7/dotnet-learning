@@ -25,7 +25,7 @@ namespace Bookweb.Controllers
         [HttpPost]
         public IActionResult Create(CreateBookViewModel form)
         {
-            if (!ModelState.IsValid) 
+            if (!ModelState.IsValid)
             {
                 return View(form);
             }
@@ -36,6 +36,18 @@ namespace Bookweb.Controllers
             };
             _context.Books.Add(book);
             _context.SaveChanges();
+            return RedirectToAction("Index");
+        }
+        [HttpPost]
+        public IActionResult MarkAsRead(int id)
+        {
+            Book? book = _context.Books.FirstOrDefault(x => x.Id == id && x.IsRead == false);
+
+            if (book != null) 
+            {
+                book.IsRead = true;
+                _context.SaveChanges();
+            }
             return RedirectToAction("Index");
         }
     } 

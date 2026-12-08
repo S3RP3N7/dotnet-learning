@@ -8,6 +8,7 @@
             <th>Title</th>
             <th>Author</th>
             <th>IsRead</th>
+            <th></th>
             </tr>
         </thead>
         <tbody>
@@ -18,6 +19,15 @@
                 <td>@Book.Title</td>
                 <td>@Book.Author</td>
                 <td>@Book.IsRead</td>
+                <td>
+                    @if (!Book.IsRead)
+                    {
+                        <form asp-action="MarkAsRead" method="post">
+                            <input type="hidden" name="id" value="@Book.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Mark as read</button>
+                        </form>
+                    }
+                </td>
             </tr>
         }
         </tbody>

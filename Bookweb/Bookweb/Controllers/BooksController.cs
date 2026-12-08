@@ -50,5 +50,18 @@ namespace Bookweb.Controllers
             }
             return RedirectToAction("Index");
         }
+
+        [HttpPost]
+        public IActionResult MarkAsUnread(int id)
+        {
+            Book? book = _context.Books.FirstOrDefault(x => x.Id == id && x.IsRead == true);
+
+            if (book != null)
+            {
+                book.IsRead = false;
+                _context.SaveChanges();
+            }
+            return RedirectToAction("Index");
+        }
     } 
 }

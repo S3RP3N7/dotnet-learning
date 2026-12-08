@@ -27,6 +27,13 @@
                             <button type="submit" class="btn btn-sm btn-outline-secondary">Mark as read</button>
                         </form>
                     }
+                    else
+                    {
+                        <form asp-action="MarkAsUnRead" method="post">
+                            <input type="hidden" name="id" value="@Book.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Mark as UnRead</button>
+                        </form>
+                    }
                 </td>
             </tr>
         }

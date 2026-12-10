@@ -40,10 +40,7 @@
                         <button type="submit" class="btn btn-sm btn-outline-secondary">Delete</button>
                     </form>
 
-                    <form asp-action="Edit" method="post">
-                        <input type="hidden" name="id" value="@book.Id" />
-                        <button type="submit" class="btn btn-sm btn-outline-secondary">Edit</button>
-                    </form>
+                    <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
                 </td>
             </tr>
         }

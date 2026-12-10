@@ -1,7 +1,5 @@
 ﻿using Bookweb.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Conventions;
-
 
 namespace Bookweb.Controllers
 {

@@ -1,5 +1,6 @@
 ﻿using Bookweb.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 
 
 namespace Bookweb.Controllers
@@ -41,9 +42,9 @@ namespace Bookweb.Controllers
         [HttpPost]
         public IActionResult MarkAsRead(int id)
         {
-            Book? book = _context.Books.FirstOrDefault(x => x.Id == id && x.IsRead == false);
+            Book? book = _context.Books.FirstOrDefault((x) => x.Id == id && !x.IsRead);
 
-            if (book != null) 
+            if (book != null)
             {
                 book.IsRead = true;
                 _context.SaveChanges();
@@ -54,7 +55,7 @@ namespace Bookweb.Controllers
         [HttpPost]
         public IActionResult MarkAsUnread(int id)
         {
-            Book? book = _context.Books.FirstOrDefault(x => x.Id == id && x.IsRead == true);
+            Book? book = _context.Books.FirstOrDefault(x => x.Id == id && x.IsRead);
 
             if (book != null)
             {
@@ -63,5 +64,52 @@ namespace Bookweb.Controllers
             }
             return RedirectToAction("Index");
         }
-    } 
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            Book? book = _context.Books.FirstOrDefault(x => x.Id == id);
+
+            if (book != null)
+            {
+                _context.Books.Remove(book);
+                _context.SaveChanges();
+            }
+            return RedirectToAction("Index");
+        }
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            Book? book = _context.Books.FirstOrDefault(x => x.Id == id);
+
+            if (book == null)
+            {
+                return RedirectToAction("Index");
+            }
+            EditBookViewModel form = new EditBookViewModel
+            {
+                Id = book.Id,
+                Title = book.Title,
+                Author = book.Author,
+            };
+            return View(form);
+        }
+        [HttpPost]
+        public IActionResult Edit(EditBookViewModel form)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(form);
+            }
+            Book? book = _context.Books.FirstOrDefault(x => x.Id == form.Id);
+            if (book != null)
+            {
+                book.Title = form.Title;
+                book.Author = form.Author;
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction("Index");
+        }
+    }
 }
+

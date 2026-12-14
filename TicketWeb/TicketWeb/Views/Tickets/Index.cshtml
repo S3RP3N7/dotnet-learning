@@ -44,6 +44,8 @@
                         <input type="hidden" name="id" value="@ticket.Id" />
                         <button type="submit" class="btn btn-sm btn-outline-secondary">Delete</button>
                     </form>
+
+                    <a asp-action="Edit" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
                 </td>
             </tr>
         }

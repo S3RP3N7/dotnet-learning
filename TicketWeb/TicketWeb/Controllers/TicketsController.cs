@@ -78,7 +78,7 @@ namespace TicketWeb.Controllers
 
         [HttpPost]
         public IActionResult Delete(int id)
-       {
+        {
             Ticket? ticket = _context.Tickets.FirstOrDefault(t => t.Id == id);
             if (ticket != null)
             {
@@ -86,6 +86,40 @@ namespace TicketWeb.Controllers
                 _context.SaveChanges();
             }
             return RedirectToAction("Index");
-       }
+        }
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            Ticket? ticket = _context.Tickets.FirstOrDefault(t => t.Id == id);
+
+            if (ticket == null)
+            {
+                return RedirectToAction("Index");
+            }
+            EditTicketViewModel form = new EditTicketViewModel
+            {
+                Id = ticket.Id,
+                Title = ticket.Title,
+                UsersAffected = ticket.UsersAffected,
+            };
+            return View(form);
+        }
+        [HttpPost]
+        public IActionResult Edit(EditTicketViewModel form)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(form);
+            }
+            Ticket? ticket = _context.Tickets.FirstOrDefault(t => t.Id == form.Id);
+            if (ticket != null)
+            {
+                ticket.Title = form.Title;
+                ticket.UsersAffected = form.UsersAffected;
+                _context.SaveChanges();
+            }
+            return RedirectToAction("Index");
+        }
+
     }
 }

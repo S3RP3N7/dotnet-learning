@@ -75,5 +75,17 @@ namespace TicketWeb.Controllers
 
             return RedirectToAction("Index");
         }
+
+        [HttpPost]
+        public IActionResult Delete(int id)
+       {
+            Ticket? ticket = _context.Tickets.FirstOrDefault(t => t.Id == id);
+            if (ticket != null)
+            {
+                _context.Tickets.Remove(ticket);
+                _context.SaveChanges();
+            }
+            return RedirectToAction("Index");
+       }
     }
 }

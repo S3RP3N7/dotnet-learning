@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel;
 using TicketWeb.Models;
 
 namespace TicketWeb.Controllers
@@ -35,7 +36,8 @@ namespace TicketWeb.Controllers
             Ticket ticket = new Ticket
             {
                 Title = form.Title,
-                UsersAffected = form.UsersAffected
+                UsersAffected = form.UsersAffected,
+                Category = form.Category,
             };
 
             ticket.Priority = PriorityCalculator.Calculate(form.UsersAffected, form.ProductionDown);
@@ -101,6 +103,7 @@ namespace TicketWeb.Controllers
                 Id = ticket.Id,
                 Title = ticket.Title,
                 UsersAffected = ticket.UsersAffected,
+                Category = ticket.Category,
             };
             return View(form);
         }
@@ -116,6 +119,7 @@ namespace TicketWeb.Controllers
             {
                 ticket.Title = form.Title;
                 ticket.UsersAffected = form.UsersAffected;
+                ticket.Category = form.Category; 
                 _context.SaveChanges();
             }
             return RedirectToAction("Index");

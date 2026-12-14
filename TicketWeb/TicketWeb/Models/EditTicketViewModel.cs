@@ -11,5 +11,6 @@ namespace TicketWeb.Models
 
         [Range(1, int.MaxValue, ErrorMessage = "Enter a whole number greater than 0")]
         public int UsersAffected { get; set; }
+        public string Category { get; set; } = "";
     }
 }
